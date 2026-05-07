@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const multer = require('multer');
@@ -6,7 +7,7 @@ const fs = require('fs');
 const { getGeminiResponse } = require('./gemini');
 
 const app = express();
-const port = 5001;
+const port = process.env.PORT || 5001;
 app.use(cors());
 app.use(express.json());
 const chats = {};

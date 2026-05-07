@@ -1,7 +1,7 @@
+require('dotenv').config();
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 
-// HARDCODED API KEY - PASTE YOUR KEY HERE
-const API_KEY = "AIzaSyB7v6XfBPUCH0XP810HfMrl7LOAjS85ZZc";
+const API_KEY = process.env.GEMINI_API_KEY;
 
 const genAI = new GoogleGenerativeAI(API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-3-flash-preview" });
